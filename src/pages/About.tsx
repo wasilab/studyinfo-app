@@ -15,6 +15,7 @@ import coderImg from '../media/the_coder.png';
 import artistImg from '../media/the_artist.png';
 import fahmidaImg from '../media/fahmida_akther_mili.png';
 import nahidImg from '../media/mohammad_nahid.png';
+import cooImage from '../media/coo.png';
 
 /* ─── Team data ────────────────────────────────────────────────────────────── */
 interface TeamMember {
@@ -40,7 +41,7 @@ const CEO: TeamMember = {
 
 const PARTNER: TeamMember = {
   name: 'Sultan Ahmed',
-  title: 'Cheif Financial Officer',
+  title: 'Chief Financial Officer',
   badge: 'CFO',
   persona: 'The Partner',
   photo: partnerImg,
@@ -59,13 +60,23 @@ const CTO: TeamMember = {
 };
 
 const CMO: TeamMember = {
-  name: 'Sudip Das',
+  name: 'Sayed Hussain Mayen Khan',
   title: 'Chief Marketing Officer',
   badge: 'CMO',
   persona: 'The Artist',
   photo: artistImg,
-  email: 'cmo.sudip@studyinfo.app',
-  bio: 'Sudip shapes the StudyInfo brand and brings our story to agencies worldwide turning a complex network into a message that every recruiter immediately understands.',
+  email: 'cmo.mayen@studyinfo.app',
+  bio: 'Mayen shapes the StudyInfo brand and brings our story to agencies worldwide turning a complex network into a message that every recruiter immediately understands.',
+};
+
+const COO: TeamMember = {
+  name: 'Sudip Das',
+  title: 'Chief Operating Officer',
+  badge: 'COO',
+  persona: 'The Conductor',
+  photo: cooImage,
+  email: 'coo.sudip@studyinfo.app',
+  bio: 'Sudip runs StudyInfo day to day, aligning our operations, processes, and people so every agency gets a fast, consistent experience from onboarding to offer.',
 };
 
 const RESEARCHER: TeamMember = {
@@ -180,7 +191,8 @@ export function About() {
             Layout (horizontal cards):
               Row 1 → CEO left         |  Partner right    (2-col grid)
               Row 2 → CTO left         |  CMO right        (2-col grid)
-              Row 3 → Researcher left  |  Operator right   (2-col grid)
+              Row 3 → COO left, directly under the CTO
+              Row 4 → Researcher left  |  Operator right   (2-col grid)
           */}
           <div className="flex flex-col gap-4">
 
@@ -194,6 +206,11 @@ export function About() {
             <div className="grid gap-4 md:grid-cols-2">
               <TeamCard member={CTO} />
               <TeamCard member={CMO} />
+            </div>
+
+            {/* COO row: sits in the left column, under the CTO */}
+            <div className="grid gap-4 md:grid-cols-2">
+              <TeamCard member={COO} />
             </div>
 
             {/* Bottom row: Researcher + Operator side-by-side on desktop, stacked on mobile */}
@@ -214,7 +231,7 @@ export function About() {
               <span><span className="font-medium text-ink">Rupak Kanti Deb</span> · CEO</span>
               <span><span className="font-medium text-ink">Sultan Ahmed</span> · CFO</span>
               <span><span className="font-medium text-ink">Khandokar Rifat Muhtasim</span> · CTO</span>
-              <span><span className="font-medium text-ink">Sudip Das</span> · CMO</span>
+              <span><span className="font-medium text-ink">Sudip Das</span> · COO</span>
             </div>
           </div>
         </Container>
